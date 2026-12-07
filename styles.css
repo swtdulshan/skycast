@@ -1,0 +1,512 @@
+:root {
+  --primary-color: #0284c7;
+  --primary-hover: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #f8fafc 45%, #eef2ff 100%);
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --input-bg: #ffffff;
+  --hover-bg: #e0f2fe;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: rgba(15, 23, 42, 0.1);
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --radius: 18px;
+  --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+}
+
+body.dark-mode {
+  --primary-color: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --bg-gradient: linear-gradient(160deg, #090d16 0%, #0f172a 55%, #172554 100%);
+  --card-bg: rgba(30, 41, 59, 0.82);
+  --input-bg: #0f172a;
+  --hover-bg: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(248, 250, 252, 0.12);
+  --error-bg: rgba(127, 29, 29, 0.55);
+  --error-text: #fecaca;
+  --shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.25s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1.35rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header & Navigation */
+.app-header {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.logo h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary-color);
+}
+
+.tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--primary-color);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.main-nav a:hover {
+  color: var(--primary-color);
+  background-color: var(--accent-soft);
+}
+
+/* Main Content */
+main {
+  flex: 1;
+  padding: 2.25rem 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Search Bar */
+.search-form {
+  display: flex;
+  gap: 0.65rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.45rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.search-form input {
+  flex: 1;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  background-color: transparent;
+  color: var(--text-main);
+  border: none;
+  outline: none;
+}
+
+.search-form input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  background-color: var(--accent-soft);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  padding: 0.55rem 1.1rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--hover-bg);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.42rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--accent-soft);
+}
+
+/* Status & Error Boxes */
+.status-box {
+  text-align: center;
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.error-box {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3.5px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Current Weather Hero Card */
+.card {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.current-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  gap: 1rem;
+}
+
+#current-heading {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.current-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.temp-display {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.weather-emoji {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+}
+
+.temp-value {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.weather-details {
+  min-width: 220px;
+}
+
+.condition-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.6rem;
+}
+
+.metrics-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(95px, 1fr));
+  gap: 0.75rem;
+}
+
+.metrics-list li {
+  background: var(--accent-soft);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+}
+
+.metrics-list strong {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.metrics-list span {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* 7-Day Forecast Section */
+.forecast-section h2,
+.saved-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  padding: 1.15rem 0.85rem;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-color);
+}
+
+.forecast-day {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.forecast-icon {
+  font-size: 2.1rem;
+  margin: 0.15rem 0;
+}
+
+.forecast-temps {
+  font-size: 0.92rem;
+  margin-top: 0.2rem;
+}
+
+.temp-max {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.temp-min {
+  color: var(--text-muted);
+}
+
+/* Saved Cities */
+.saved-section {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.saved-chip {
+  background: var(--accent-soft);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem 0.35rem 1rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.saved-chip:hover {
+  transform: translateY(-1px);
+}
+
+.saved-chip button {
+  padding: 0.2rem 0.35rem;
+  font-size: 0.86rem;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.saved-chip button:first-child:hover {
+  color: var(--primary-color);
+}
+
+.saved-chip button:last-child {
+  color: var(--text-muted);
+  border-radius: 50%;
+}
+
+.saved-chip button:last-child:hover {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.empty-msg {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Footer */
+.app-footer {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 1.2rem 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 700px) {
+  .metrics-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .search-form {
+    border-radius: var(--radius);
+    flex-direction: column;
+    padding: 0.75rem;
+  }
+
+  .search-form button {
+    border-radius: 12px;
+  }
+
+  .temp-value {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast | Weather Forecast Application</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="logo">
+        <h1>🌤️ SkyCast</h1>
+        <span class="tagline">Live Forecast</span>
+      </div>
+      <nav aria-label="Primary Navigation" class="main-nav">
+        <a href="#current-weather-section">Current</a>
+        <a href="#forecast-section">7-Day Forecast</a>
+        <a href="#saved-cities-section">Saved Cities</a>
+        <button id="unit-toggle-btn" class="btn-outline" aria-label="Toggle temperature unit">
+          °C / °F
+        </button>
+        <button id="theme-toggle-btn" class="btn-outline" aria-label="Toggle dark or light mode">
+          🌙 Dark
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search Section -->
+    <section class="search-section" aria-label="City Search">
+      <form id="search-form" class="search-form">
+        <label for="city-input" class="visually-hidden">Enter city name</label>
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Search city (e.g., Colombo, Tokyo, London)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+    </section>
+
+    <!-- Feedback Messages (Loading & Error) -->
+    <div id="loading-indicator" class="status-box hidden" role="status">
+      <div class="spinner"></div>
+      <p>Fetching latest weather data...</p>
+    </div>
+
+    <div id="error-message" class="status-box error-box hidden" role="alert"></div>
+
+    <!-- Current Weather Display -->
+    <section id="current-weather-section" class="card current-weather hidden" aria-labelledby="current-heading">
+      <div class="current-header">
+        <div>
+          <h2 id="current-heading">City Name, Country</h2>
+          <p id="current-date" class="subtitle">Date & Time</p>
+        </div>
+        <button id="save-city-btn" class="btn-secondary" aria-label="Save city to favorites">
+          ☆ Save City
+        </button>
+      </div>
+
+      <div class="current-body">
+        <div class="temp-display">
+          <span id="weather-icon" class="weather-emoji" role="img" aria-label="Weather condition">☀️</span>
+          <span id="current-temp" class="temp-value">--°C</span>
+        </div>
+        <div class="weather-details">
+          <p id="weather-desc" class="condition-text">Clear Sky</p>
+          <ul class="metrics-list">
+            <li><strong>Feels Like:</strong> <span id="feels-like">--</span></li>
+            <li><strong>Humidity:</strong> <span id="humidity">--</span></li>
+            <li><strong>Wind Speed:</strong> <span id="wind-speed">--</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Day Forecast Section -->
+    <section id="forecast-section" class="forecast-section hidden" aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">7-Day Weather Forecast</h2>
+      <div id="forecast-grid" class="forecast-grid">
+        <!-- Forecast cards injected dynamically via TypeScript -->
+      </div>
+    </section>
+
+    <!-- Saved Cities Section (Local Storage Feature) -->
+    <section id="saved-cities-section" class="saved-section" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved Locations</h2>
+      <div id="saved-cities-list" class="saved-list">
+        <p class="empty-msg">No saved cities yet. Search and save your favorite locations!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Turku university of applied sciences | Introduction to Web Development</p>
+    </div>
+  </footer>
+
+  <!-- Compiled TypeScript Entry Point -->
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

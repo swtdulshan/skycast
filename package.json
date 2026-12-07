@@ -1,0 +1,12 @@
+{
+  "name": "skycast-weather-app",
+  "version": "1.0.0",
+  "description": "Weather Forecast Web Application using Open-Meteo API",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
